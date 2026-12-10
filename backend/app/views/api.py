@@ -5,15 +5,16 @@ from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation
 
 from django.db.models import Avg, Count, Q
-from django.http import JsonResponse
+from django.http import JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 from django.views.decorators.http import require_GET, require_POST
 
 from app.decorators import require_role
 from app.models import (
     Cart, CartItem, Category, Product, VendorOrder, VendorProfile,
 )
-from app.services import reporting
+from app.services import export, reporting
 from app.services.checkout import CheckoutError, cancel_vendor_order
 
 
@@ -303,3 +304,46 @@ def dashboard_top(request):
 def dashboard_status(request):
     vendor = get_object_or_404(VendorProfile, user=request.user)
     return JsonResponse({"data": reporting.status_breakdown(vendor)})
+
+
+# ---------------------------------------------------------------------------
+# CSV export (extra credit)
+# ---------------------------------------------------------------------------
+
+def _csv_response(generator, filename: str) -> StreamingHttpResponse:
+    resp = StreamingHttpResponse(generator, content_type="text/csv; charset=utf-8")
+    resp["Content-Disposition"] = f'attachment; filename="{filename}"'
+    return resp
+
+
+@require_role("vendor")
+@require_GET
+def vendor_orders_export(request):
+    vendor = get_object_or_404(VendorProfile, user=request.user)
+    ts = timezone.now().strftime("%Y%m%d-%H%M%S")
+    return _csv_response(
+        export.vendor_orders_csv(vendor),
+        f"barteran-orders-{vendor.slug}-{ts}.csv",
+    )
+
+
+@require_role("vendor")
+@require_GET
+def vendor_products_export(request):
+    vendor = get_object_or_404(VendorProfile, user=request.user)
+    ts = timezone.now().strftime("%Y%m%d-%H%M%S")
+    return _csv_response(
+        export.vendor_products_csv(vendor),
+        f"barteran-products-{vendor.slug}-{ts}.csv",
+    )
+
+
+@require_GET
+def admin_orders_export(request):
+    if not request.user.is_authenticated or not request.user.is_superuser:
+        return _error("Administrator access required.", 403)
+    ts = timezone.now().strftime("%Y%m%d-%H%M%S")
+    return _csv_response(
+        export.admin_orders_csv(),
+        f"barteran-all-orders-{ts}.csv",
+    )

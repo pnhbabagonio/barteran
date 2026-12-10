@@ -141,3 +141,41 @@ Success 200: {"data": [{"status": "pending", "label": "Pending", "count": 3}, ..
 - RBAC: middleware runs before the view; decorators are a second layer.
 - Ownership: vendor/customer resources are scoped by request.user; cross-tenant
   access returns 404 rather than 403 to avoid leaking resource existence.
+
+## CSV export (extra credit)
+
+Three GET endpoints stream CSV reports. All responses set
+`Content-Disposition: attachment` so browsers save the file instead of
+rendering it. User-controlled text cells are prefixed with a single quote
+when they start with `=`, `+`, `-`, `@`, tab or carriage return - the
+standard OWASP CSV injection mitigation.
+
+### GET /api/vendor/export/orders.csv
+
+**Role:** vendor (own data only).
+
+One row per order line for the vendor's own sub-orders.
+Columns: `order_reference, placed_at, customer, status, product_name,
+quantity, unit_price, line_total, vendor_subtotal`.
+
+**Errors:** 401 anonymous, 403 non-vendor, 404 vendor profile missing.
+
+### GET /api/vendor/export/products.csv
+
+**Role:** vendor (own data only).
+
+One row per product in the vendor's catalog.
+Columns: `slug, name, category, price, stock, low_stock_threshold,
+low_stock, is_active, created_at`.
+
+**Errors:** same as above.
+
+### GET /api/admin/export/orders.csv
+
+**Role:** superuser only.
+
+One row per order line across every vendor on the platform.
+Columns: `order_reference, placed_at, customer, vendor, status,
+product_name, quantity, unit_price, line_total`.
+
+**Errors:** 401 anonymous, 403 non-superuser.

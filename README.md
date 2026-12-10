@@ -44,6 +44,7 @@ Full manual steps - including how to install PostgreSQL from scratch - are in th
 - Incoming order processing per vendor sub-order
   (pending -> confirmed -> packed -> shipped -> delivered)
 - Dashboard summary cards: active products, low-stock count, open orders
+- One-click CSV export of orders and products
 - Revenue dashboard (daily / monthly, date range) rendered with Chart.js
 - Top products and order status breakdown charts
 
@@ -417,4 +418,5 @@ Source code: **MIT** (see [LICENSE](LICENSE)).
 
 Dataset and anything derived from it: **CC BY-NC-SA 4.0**, non-commercial
 use only.
+
 

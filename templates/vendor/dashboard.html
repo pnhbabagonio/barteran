@@ -8,13 +8,17 @@
       <p class="eyebrow mb-1">Business overview</p><h1 class="page-title mb-0">{{ vendor.company_name }}</h1>
       <p class="page-subtitle mb-0 small">Track sales performance and order activity.</p>
     </div>
-    <form class="d-flex gap-2 align-items-center" id="range-form">
-      <label class="small" for="start">From</label>
-      <input type="date" id="start" class="form-control form-control-sm">
-      <label class="small" for="end">To</label>
-      <input type="date" id="end" class="form-control form-control-sm">
-      <button class="btn btn-sm btn-primary" type="submit">Update</button>
-    </form>
+    <div class="d-flex flex-wrap gap-2 align-items-center">
+      <form class="d-flex gap-2 align-items-center" id="range-form">
+        <label class="small" for="start">From</label>
+        <input type="date" id="start" class="form-control form-control-sm">
+        <label class="small" for="end">To</label>
+        <input type="date" id="end" class="form-control form-control-sm">
+        <button class="btn btn-sm btn-primary" type="submit">Update</button>
+      </form>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'api_vendor_orders_export' %}">Export orders (CSV)</a>
+      <a class="btn btn-sm btn-outline-primary" href="{% url 'api_vendor_products_export' %}">Export products (CSV)</a>
+    </div>
   </div>
 
   <div class="row g-3 mb-3">
@@ -56,3 +60,4 @@
 <script src="{% static 'vendor/chart.umd.min.js' %}"></script>
 <script src="{% static 'js/vendor.js' %}"></script>
 {% endblock %}
+

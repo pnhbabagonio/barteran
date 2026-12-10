@@ -20,4 +20,9 @@ urlpatterns = [
     path("vendor/dashboard/monthly/", api.dashboard_monthly, name="api_dashboard_monthly"),
     path("vendor/dashboard/top/", api.dashboard_top, name="api_dashboard_top"),
     path("vendor/dashboard/status/", api.dashboard_status, name="api_dashboard_status"),
+
+    # CSV export (extra credit)
+    path("vendor/export/orders.csv", api.vendor_orders_export, name="api_vendor_orders_export"),
+    path("vendor/export/products.csv", api.vendor_products_export, name="api_vendor_products_export"),
+    path("admin/export/orders.csv", api.admin_orders_export, name="api_admin_orders_export"),
 ]
