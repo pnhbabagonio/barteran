@@ -34,9 +34,12 @@
     var card = el('div', { class: 'card h-100 product-card' });
     var body = el('div', { class: 'card-body' });
 
-    body.appendChild(el('p', { class: 'small text-muted mb-1' }, item.category));
+    var thumb = el('div', { class: 'product-thumb', 'aria-hidden': 'true' });
+    thumb.appendChild(el('span', null, item.category.charAt(0).toUpperCase()));
+    card.appendChild(thumb);
+    body.appendChild(el('p', { class: 'product-category mb-2' }, item.category));
     body.appendChild(el('h3', { class: 'h6 card-title text-truncate', title: item.name }, item.name));
-    body.appendChild(el('p', { class: 'fw-bold mb-1' }, money(item.price)));
+    body.appendChild(el('p', { class: 'product-price fw-bold mb-1' }, money(item.price)));
 
     var rating;
     if (item.avg_rating) {
@@ -68,6 +71,7 @@
         skeleton.hidden = true;
         if (!res.ok) throw new Error((res.data && res.data.error && res.data.error.message) || 'Failed to load catalog.');
         var data = res.data;
+        renderActiveFilters();
         if (!data.items.length) {
           emptyState.hidden = false;
           resultCount.textContent = '';
@@ -107,6 +111,23 @@
     }
   }
 
+  function renderActiveFilters() {
+    var container = document.getElementById('active-filters');
+    if (!container) return;
+    container.innerHTML = '';
+    var labels = { q: 'Search: ', category: 'Category: ', min_price: 'From ', max_price: 'Up to ', min_rating: 'Rating: ' };
+    Object.keys(labels).forEach(function (key) {
+      if (!state[key]) return;
+      var chip = el('button', { type: 'button', class: 'filter-chip' }, labels[key] + state[key] + ' \u00d7');
+      chip.addEventListener('click', function () {
+        state[key] = '';
+        form.elements[key].value = '';
+        load(1);
+      });
+      container.appendChild(chip);
+    });
+  }
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     var fd = new FormData(form);
@@ -124,6 +145,9 @@
       load(1);
     });
   }
+
+  var emptyReset = document.getElementById('empty-reset');
+  if (emptyReset) emptyReset.addEventListener('click', function () { if (resetBtn) resetBtn.click(); });
 
   load(1);
 })();

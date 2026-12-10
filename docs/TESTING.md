@@ -119,3 +119,5 @@ Requires PostgreSQL (the concurrency test relies on row-level locking).
 | # | Steps | Expected |
 |---|---|---|
 | M-50 | Turn off Wi-Fi, reload | CSS / JS / charts still work |
+
+| M-51 | Log in as vendor1, open /vendor/ | Three summary cards show Active products, Low stock, Open orders; low-stock count matches the number of "Low" badges on /vendor/products/ |

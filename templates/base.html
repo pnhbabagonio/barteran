@@ -40,7 +40,7 @@
         {% if user.is_authenticated %}
           {% if user.profile.role == "customer" %}
             <li class="nav-item">
-              <a class="btn btn-outline-primary btn-sm" href="{% url 'cart' %}">Cart</a>
+              <a class="btn btn-outline-primary btn-sm cart-nav" href="{% url 'cart' %}">Cart <span class="cart-count" id="cart-count" hidden>0</span></a>
             </li>
           {% endif %}
           <li class="nav-item dropdown">
@@ -136,6 +136,20 @@
     document.getElementById('toast-container').appendChild(el);
     new bootstrap.Toast(el).show();
   };
+  window.updateCartCount = function (summary) {
+    var count = summary && Number(summary.count || 0);
+    var badge = document.getElementById('cart-count');
+    if (!badge) return;
+    badge.textContent = count > 99 ? '99+' : count;
+    badge.hidden = count === 0;
+  };
+  (function () {
+    if (!document.getElementById('cart-count')) return;
+    fetch('/api/cart/summary/', { credentials: 'same-origin' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) { if (data && data.summary) window.updateCartCount(data.summary); })
+      .catch(function () {});
+  })();
 </script>
 {% block extra_js %}{% endblock %}
 </body>

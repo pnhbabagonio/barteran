@@ -16,6 +16,7 @@
       if (content) content.hidden = true;
       if (empty) empty.hidden = false;
     }
+    if (window.updateCartCount) window.updateCartCount(summary);
   }
 
   function send(url, body) {

@@ -49,6 +49,13 @@
       dailyChart.data.datasets[0].data = daily.data.map(function (d) { return d.total; });
       dailyChart.update();
 
+      var revenue = daily.data.reduce(function (total, item) { return total + Number(item.total || 0); }, 0);
+      var orders = status.data.reduce(function (total, item) { return total + Number(item.count || 0); }, 0);
+      var revenueEl = document.getElementById('summary-revenue');
+      var ordersEl = document.getElementById('summary-orders');
+      if (revenueEl) revenueEl.textContent = currency + ' ' + revenue.toFixed(2);
+      if (ordersEl) ordersEl.textContent = orders;
+
       monthlyChart.data.labels = monthly.data.map(function (d) { return d.month; });
       monthlyChart.data.datasets[0].data = monthly.data.map(function (d) { return d.total; });
       monthlyChart.update();

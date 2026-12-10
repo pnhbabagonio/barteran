@@ -43,6 +43,7 @@ Full manual steps - including how to install PostgreSQL from scratch - are in th
 - Stock management with full StockMovement history and low-stock alerts
 - Incoming order processing per vendor sub-order
   (pending -> confirmed -> packed -> shipped -> delivered)
+- Dashboard summary cards: active products, low-stock count, open orders
 - Revenue dashboard (daily / monthly, date range) rendered with Chart.js
 - Top products and order status breakdown charts
 

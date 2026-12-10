@@ -1,6 +1,7 @@
 ﻿{% load barteran_tags %}
 <a href="{% url 'product_detail' product.slug %}" class="text-decoration-none text-reset">
   <div class="card h-100 product-card">
+    <div class="product-thumb" aria-hidden="true"><span>{{ product.category.name|slice:":1"|upper }}</span></div>
     <div class="card-body">
       <p class="product-category mb-2">{{ product.category.name }}</p>
       <h3 class="h6 card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h3>

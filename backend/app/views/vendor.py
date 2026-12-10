@@ -1,6 +1,7 @@
 ﻿"""Vendor HTML views: dashboard, products, stock, orders."""
 
 from django.contrib import messages
+from django.db.models import F
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.text import slugify
 from django.views.decorators.http import require_http_methods
@@ -31,7 +32,16 @@ def _unique_slug(name: str, exclude_pk=None) -> str:
 @require_role_html("vendor")
 def dashboard(request):
     vendor = _vendor(request.user)
-    return render(request, "vendor/dashboard.html", {"vendor": vendor})
+    products = Product.objects.filter(vendor=vendor, is_active=True)
+    return render(request, "vendor/dashboard.html", {
+        "vendor": vendor,
+        "active_product_count": products.count(),
+        "low_stock_count": products.filter(stock_quantity__lte=F("low_stock_threshold")).count(),
+        "open_order_count": VendorOrder.objects.filter(
+            vendor=vendor,
+            status__in=[VendorOrder.Status.PENDING, VendorOrder.Status.CONFIRMED, VendorOrder.Status.PACKED],
+        ).count(),
+    })
 
 
 @require_role_html("vendor")

@@ -17,6 +17,13 @@
     </form>
   </div>
 
+  <div class="row g-3 mb-3">
+    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Revenue</p><p class="summary-value mb-1" id="summary-revenue">&mdash;</p><p class="summary-note mb-0">Selected period</p></div></div>
+    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Orders</p><p class="summary-value mb-1" id="summary-orders">&mdash;</p><p class="summary-note mb-0">Across all statuses</p></div></div>
+    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Active products</p><p class="summary-value mb-1">{{ active_product_count }}</p><p class="summary-note mb-0">In your storefront</p></div></div>
+    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Needs attention</p><p class="summary-value mb-1">{{ low_stock_count }}</p><p class="summary-note mb-0">Low-stock products</p></div></div>
+  </div>
+
   <div class="row g-3">
     <div class="col-md-8">
       <div class="card h-100"><div class="card-body">
