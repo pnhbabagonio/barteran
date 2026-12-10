@@ -21,13 +21,13 @@
       </div>
     </div>
     <div class="col-lg-7">
-      <p class="small text-muted mb-1">Sold by {{ product.vendor.company_name }}</p>
-      <h1 class="h3">{{ product.name }}</h1>
+      <p class="eyebrow mb-2">Sold by {{ product.vendor.company_name }}</p>
+      <h1 class="page-title">{{ product.name }}</h1>
       {% if product.avg_rating %}
         <p class="text-warning mb-2">{{ product.avg_rating|stars }} <span class="text-muted small">({{ product.review_count }} review{{ product.review_count|pluralize }})</span></p>
       {% endif %}
-      <p class="display-6 fw-bold">{{ product.price|money }}</p>
-      <p class="text-muted">{{ product.description|default:"No description yet." }}</p>
+      <p class="display-6 fw-bold mb-3">{{ product.price|money }}</p>
+      <p class="page-subtitle">{{ product.description|default:"No description yet." }}</p>
 
       {% if product.stock_quantity > 0 %}
         <p class="small text-success">In stock: {{ product.stock_quantity }}</p>
@@ -49,11 +49,11 @@
   </div>
 
   <section class="mt-5">
-    <h2 class="h5">Reviews</h2>
+    <h2 class="section-heading h3">Reviews</h2>
     <div class="row g-3">
       {% for r in reviews %}
         <div class="col-md-6">
-          <div class="border rounded-3 p-3 h-100">
+          <div class="surface p-3 h-100">
             <p class="mb-1 text-warning">{{ r.rating|stars }}</p>
             <p class="mb-2">{{ r.body|default:"(no comment)" }}</p>
             <p class="small text-muted mb-0">- {{ r.customer.username }} on {{ r.created_at|date:"M j, Y" }}</p>
@@ -67,7 +67,7 @@
 
   {% if related %}
     <section class="mt-5">
-      <h2 class="h5">More in {{ product.category.name }}</h2>
+      <h2 class="section-heading h3">More in {{ product.category.name }}</h2>
       <div class="row g-3">
         {% for p in related %}<div class="col-6 col-md-3">{% include "public/_product_card.html" with product=p %}</div>{% endfor %}
       </div>

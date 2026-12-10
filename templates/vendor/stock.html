@@ -4,8 +4,8 @@
 {% block content %}
 <div class="container py-4">
   <a href="{% url 'vendor_products' %}" class="small">&larr; Back to products</a>
-  <h1 class="h3 mt-2">{{ product.name }}</h1>
-  <p class="text-muted">Current stock: <strong>{{ product.stock_quantity }}</strong> - Low threshold: {{ product.low_stock_threshold }}</p>
+  <p class="eyebrow mt-3 mb-1">Inventory</p><h1 class="page-title">{{ product.name }}</h1>
+  <p class="page-subtitle">Current stock: <strong>{{ product.stock_quantity }}</strong> &middot; Low threshold: {{ product.low_stock_threshold }}</p>
 
   <div class="row g-4">
     <div class="col-md-5">

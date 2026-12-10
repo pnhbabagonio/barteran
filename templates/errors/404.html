@@ -1,9 +1,10 @@
 ﻿{% extends "base.html" %}
 {% block title %}Page not found - Barteran{% endblock %}
 {% block content %}
-<div class="container py-5 text-center" style="max-width: 480px;">
-  <h1 class="display-6">404</h1>
-  <p class="lead">We could not find that page.</p>
+<div class="container py-5 text-center" style="max-width: 480px;"><div class="auth-card"><div class="card-body p-5">
+  <p class="eyebrow">404</p><h1 class="page-title">We could not find that page.</h1>
+  <p class="page-subtitle">The page may have moved or no longer be available.</p>
   <a href="{% url 'home' %}" class="btn btn-primary mt-2">Back to home</a>
+</div></div>
 </div>
 {% endblock %}

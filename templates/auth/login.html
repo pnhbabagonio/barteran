@@ -1,8 +1,10 @@
 ﻿{% extends "base.html" %}
 {% block title %}Log in - Barteran{% endblock %}
 {% block content %}
-<div class="container py-5" style="max-width: 420px;">
-  <h1 class="h3 mb-3">Welcome back</h1>
+<div class="container py-5 auth-shell">
+  <div class="auth-card"><div class="card-body">
+  <p class="eyebrow mb-2">Barteran</p><h1 class="page-title mb-2">Welcome back</h1>
+  <p class="page-subtitle mb-4">Sign in to continue where you left off.</p>
   <form method="post" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
@@ -17,6 +19,6 @@
     <button type="submit" class="btn btn-primary w-100">Log in</button>
   </form>
   <p class="text-center mt-3 small">New here? <a href="{% url 'register' %}">Create an account</a>.</p>
-  <p class="text-center small text-muted">Demo: <code>vendor1</code> / <code>customer1</code> - password <code>BarteranDemo!2026</code></p>
+  </div></div>
 </div>
 {% endblock %}

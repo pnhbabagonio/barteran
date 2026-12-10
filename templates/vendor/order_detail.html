@@ -4,8 +4,8 @@
 {% block content %}
 <div class="container py-4">
   <a href="{% url 'vendor_orders' %}" class="small">&larr; Back to orders</a>
-  <h1 class="h3 mt-2">Order {{ vendor_order.order.reference }}</h1>
-  <p class="text-muted">Customer: {{ vendor_order.order.customer.username }} - Placed {{ vendor_order.created_at|date:"M j, Y" }}</p>
+  <p class="eyebrow mt-3 mb-1">Order management</p><h1 class="page-title">Order {{ vendor_order.order.reference }}</h1>
+  <p class="page-subtitle">Customer: {{ vendor_order.order.customer.username }} &middot; Placed {{ vendor_order.created_at|date:"M j, Y" }}</p>
   <p class="mb-2">Status: <span class="badge text-bg-info" id="current-status">{{ vendor_order.get_status_display }}</span></p>
 
   <div class="d-flex gap-2 flex-wrap mb-3" id="action-buttons" data-vendor-order-id="{{ vendor_order.pk }}">
@@ -14,7 +14,7 @@
     {% endfor %}
   </div>
 
-  <div class="border rounded-3 p-3">
+  <div class="surface p-3 p-md-4">
     <h2 class="h6">Items</h2>
     <table class="table table-sm mb-0">
       <thead><tr><th>Item</th><th class="text-end">Qty</th><th class="text-end">Unit price</th><th class="text-end">Line total</th></tr></thead>

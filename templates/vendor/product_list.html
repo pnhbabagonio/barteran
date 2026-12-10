@@ -3,11 +3,11 @@
 {% block title %}My products - Barteran{% endblock %}
 {% block content %}
 <div class="container py-4">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h1 class="h3 mb-0">My products</h1>
+  <div class="d-flex justify-content-between align-items-center page-header">
+    <div><p class="eyebrow mb-1">Store management</p><h1 class="page-title mb-0">My products</h1></div>
     <a class="btn btn-primary" href="{% url 'vendor_product_new' %}">+ New product</a>
   </div>
-  <div class="table-responsive">
+  <div class="table-shell table-responsive">
     <table class="table align-middle">
       <thead><tr><th>Name</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th><th>Status</th><th></th></tr></thead>
       <tbody>

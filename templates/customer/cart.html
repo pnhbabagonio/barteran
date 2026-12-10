@@ -3,14 +3,14 @@
 {% block title %}Your cart - Barteran{% endblock %}
 {% block content %}
 <div class="container py-4">
-  <h1 class="h3 mb-3">Your cart</h1>
+  <div class="page-header"><p class="eyebrow mb-1">Your selection</p><h1 class="page-title mb-0">Shopping cart</h1></div>
   <div id="cart-empty" class="empty-state p-5 text-center border rounded-3" {% if items %}hidden{% endif %}>
     <p class="mb-2 fw-semibold">Your cart is empty.</p>
     <a href="{% url 'catalog' %}" class="btn btn-primary">Browse the catalog</a>
   </div>
 
   <div id="cart-content" {% if not items %}hidden{% endif %}>
-    <div class="table-responsive">
+    <div class="table-shell table-responsive">
       <table class="table align-middle">
         <thead><tr><th>Product</th><th class="text-end">Price</th><th class="text-center">Qty</th><th class="text-end">Total</th><th></th></tr></thead>
         <tbody id="cart-lines">
@@ -31,7 +31,7 @@
         </tbody>
       </table>
     </div>
-    <div class="d-flex justify-content-between align-items-center border-top pt-3">
+    <div class="surface d-flex justify-content-between align-items-center mt-3 p-3">
       <p class="mb-0">Subtotal: <strong id="cart-total">{{ total|money }}</strong></p>
       <a href="{% url 'checkout' %}" class="btn btn-primary">Proceed to checkout</a>
     </div>

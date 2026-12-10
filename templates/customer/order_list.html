@@ -3,9 +3,9 @@
 {% block title %}My orders - Barteran{% endblock %}
 {% block content %}
 <div class="container py-4">
-  <h1 class="h3 mb-3">My orders</h1>
+  <div class="page-header"><p class="eyebrow mb-1">Order history</p><h1 class="page-title mb-0">My orders</h1></div>
   {% for order in orders %}
-    <div class="border rounded-3 p-3 mb-3">
+    <div class="surface p-3 p-md-4 mb-3">
       <div class="d-flex justify-content-between flex-wrap gap-2">
         <div>
           <p class="mb-1"><strong>{{ order.reference }}</strong> <span class="badge text-bg-secondary">{{ order.get_status_display }}</span></p>

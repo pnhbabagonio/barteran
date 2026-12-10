@@ -1,8 +1,9 @@
 ﻿{% extends "base.html" %}
 {% block title %}{{ title }} - Barteran{% endblock %}
 {% block content %}
-<div class="container py-4" style="max-width: 640px;">
-  <h1 class="h3 mb-3">{{ title }}</h1>
+<div class="container py-5" style="max-width: 640px;">
+  <div class="surface p-4 p-md-5">
+  <p class="eyebrow mb-1">Store management</p><h1 class="page-title mb-4">{{ title }}</h1>
   <form method="post" novalidate>
     {% csrf_token %}
     {% for field in form %}
@@ -16,5 +17,6 @@
     <button class="btn btn-primary" type="submit">Save</button>
     <a class="btn btn-secondary" href="{% url 'vendor_products' %}">Cancel</a>
   </form>
+  </div>
 </div>
 {% endblock %}

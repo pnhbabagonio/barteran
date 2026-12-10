@@ -11,7 +11,7 @@
 </head>
 <body class="d-flex flex-column min-vh-100" data-currency="{{ CURRENCY_CODE }}">
 
-<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top site-nav" aria-label="Main navigation">
   <div class="container">
     <a class="navbar-brand brand" href="{% url 'home' %}">
       <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
@@ -81,14 +81,13 @@
   {% block content %}{% endblock %}
 </main>
 
-<footer class="border-top mt-5 py-4 text-center small text-muted">
+<footer class="footer border-top mt-5 py-4">
   <div class="container">
-    <p class="mb-1"><strong>Barteran</strong> - Where vendors and buyers meet.</p>
-    <p class="mb-0">
-      Demo dataset: Brazilian E-Commerce Public Dataset by
-      <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" rel="noopener">Olist on Kaggle</a>,
-      licensed CC BY-NC-SA 4.0. Prices are in BRL (source currency).
-    </p>
+    <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-2 small">
+      <a class="brand" href="{% url 'home' %}">Barteran</a>
+      <span>Simple commerce for independent businesses.</span>
+      <a href="{% url 'catalog' %}" class="text-decoration-none">Explore products</a>
+    </div>
   </div>
 </footer>
 

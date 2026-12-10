@@ -2,15 +2,16 @@
 {% load barteran_tags %}
 {% block title %}Checkout - Barteran{% endblock %}
 {% block content %}
-<div class="container py-4" style="max-width: 720px;">
-  <h1 class="h3 mb-3">Checkout</h1>
+<div class="container py-5" style="max-width: 720px;">
+  <div class="surface p-4 p-md-5">
+  <div class="page-header"><p class="eyebrow mb-1">Almost there</p><h1 class="page-title mb-0">Checkout</h1></div>
   <form method="post">
     {% csrf_token %}
     <div class="mb-3">
       <label for="shipping_address" class="form-label">Shipping address</label>
       <textarea id="shipping_address" name="shipping_address" class="form-control" rows="3" required></textarea>
     </div>
-    <div class="border rounded-3 p-3 mb-3">
+    <div class="border rounded-3 p-3 mb-3" style="background:#f8fbfa;">
       <h2 class="h6">Order summary</h2>
       <ul class="list-unstyled mb-2">
         {% for item in items %}
@@ -22,8 +23,9 @@
       </ul>
       <p class="mb-0 fw-bold d-flex justify-content-between"><span>Total</span><span>{{ total|money }}</span></p>
     </div>
-    <p class="small text-muted">Payment is simulated - no card is charged. Clicking "Pay now" runs the ACID checkout transaction.</p>
-    <button type="submit" class="btn btn-primary w-100">Pay now</button>
+    <p class="small text-muted">Review your address and order details before confirming.</p>
+    <button type="submit" class="btn btn-primary w-100">Confirm order</button>
   </form>
+  </div>
 </div>
 {% endblock %}
