@@ -12,6 +12,28 @@ Built as an ICT 07 (Web Design and Development) senior project.
 
 ---
 
+## Quick start
+
+If you are cloning this repo for the first time and just want to see it running, run the setup script. It checks prerequisites, creates the virtual environment, installs dependencies, generates `.env`, creates the PostgreSQL database, runs migrations, and prompts you to import the Olist demo data and create an admin account. The script is idempotent - re-running it skips work that is already done.
+
+**Windows (PowerShell):**
+
+    powershell -ExecutionPolicy Bypass -File setup.ps1
+
+**macOS / Linux:**
+
+    bash setup.sh
+
+When it finishes, start the server:
+
+    cd backend
+    python manage.py runserver
+
+Open http://127.0.0.1:8000/ and log in with one of the demo accounts below.
+
+Full manual steps - including how to install PostgreSQL from scratch - are in the Setup section further down and in docs/SETUP.md.
+
+---
 ## Features
 
 ### For vendors
@@ -394,3 +416,4 @@ Source code: **MIT** (see [LICENSE](LICENSE)).
 
 Dataset and anything derived from it: **CC BY-NC-SA 4.0**, non-commercial
 use only.
+

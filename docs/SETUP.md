@@ -1,4 +1,8 @@
-﻿# Barteran - Setup Guide
+﻿> **Fast path:** a setup script automates steps 3-8 below.
+> Windows: `powershell -ExecutionPolicy Bypass -File setup.ps1`
+> macOS/Linux: `bash setup.sh`
+> The manual steps below remain the reference for troubleshooting.
+# Barteran - Setup Guide
 
 Full instructions for Windows, macOS and Ubuntu/Debian, plus troubleshooting.
 
