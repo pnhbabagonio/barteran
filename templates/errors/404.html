@@ -1,0 +1,9 @@
+﻿{% extends "base.html" %}
+{% block title %}Page not found - Barteran{% endblock %}
+{% block content %}
+<div class="container py-5 text-center" style="max-width: 480px;">
+  <h1 class="display-6">404</h1>
+  <p class="lead">We could not find that page.</p>
+  <a href="{% url 'home' %}" class="btn btn-primary mt-2">Back to home</a>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+﻿{% extends "base.html" %}
+{% load static %}
+{% block title %}Dashboard - Barteran{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <div>
+      <h1 class="h3 mb-0">{{ vendor.company_name }}</h1>
+      <p class="text-muted mb-0 small">Vendor dashboard</p>
+    </div>
+    <form class="d-flex gap-2 align-items-center" id="range-form">
+      <label class="small" for="start">From</label>
+      <input type="date" id="start" class="form-control form-control-sm">
+      <label class="small" for="end">To</label>
+      <input type="date" id="end" class="form-control form-control-sm">
+      <button class="btn btn-sm btn-primary" type="submit">Update</button>
+    </form>
+  </div>
+
+  <div class="row g-3">
+    <div class="col-md-8">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h6">Daily revenue</h2>
+        <canvas id="dailyChart" height="120" aria-label="Daily revenue chart"></canvas>
+      </div></div>
+    </div>
+    <div class="col-md-4">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h6">Order status breakdown</h2>
+        <canvas id="statusChart" height="200" aria-label="Order status chart"></canvas>
+      </div></div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h6">Monthly revenue</h2>
+        <canvas id="monthlyChart" height="140" aria-label="Monthly revenue chart"></canvas>
+      </div></div>
+    </div>
+    <div class="col-md-6">
+      <div class="card h-100"><div class="card-body">
+        <h2 class="h6">Top products</h2>
+        <ul class="list-unstyled mb-0" id="top-products"></ul>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'vendor/chart.umd.min.js' %}"></script>
+<script src="{% static 'js/vendor.js' %}"></script>
+{% endblock %}

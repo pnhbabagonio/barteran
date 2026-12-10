@@ -1,0 +1,27 @@
+﻿{% extends "base.html" %}
+{% load barteran_tags %}
+{% block title %}Orders - Barteran{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">Incoming orders</h1>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Reference</th><th>Customer</th><th>Placed</th><th class="text-end">Subtotal</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for vo in vendor_orders %}
+          <tr>
+            <td><a href="{% url 'vendor_order_detail' vo.pk %}" class="text-decoration-none">{{ vo.order.reference }}</a></td>
+            <td>{{ vo.order.customer.username }}</td>
+            <td class="small">{{ vo.created_at|date:"M j, Y" }}</td>
+            <td class="text-end">{{ vo.subtotal|money }}</td>
+            <td><span class="badge text-bg-info">{{ vo.get_status_display }}</span></td>
+            <td class="text-end"><a href="{% url 'vendor_order_detail' vo.pk %}" class="btn btn-sm btn-outline-primary">Open</a></td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No orders yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

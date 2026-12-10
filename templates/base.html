@@ -1,0 +1,143 @@
+﻿{% load static barteran_tags %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Barteran - Where vendors and buyers meet{% endblock %}</title>
+  <meta name="description" content="Barteran is a multi-vendor marketplace and inventory SaaS where independent vendors meet retail buyers.">
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/barteran.css' %}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100" data-currency="{{ CURRENCY_CODE }}">
+
+<nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top" aria-label="Main navigation">
+  <div class="container">
+    <a class="navbar-brand brand" href="{% url 'home' %}">
+      <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" class="brand-mark">
+        <path d="M6 10h14l-3-3 2-2 7 7-7 7-2-2 3-3H6z" fill="var(--brand-primary)"/>
+        <path d="M26 22H12l3 3-2 2-7-7 7-7 2 2-3 3h14z" fill="var(--brand-accent)"/>
+      </svg>
+      <span>Barteran</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMain">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" href="{% url 'catalog' %}">Catalog</a></li>
+        {% if user.is_authenticated %}
+          {% if user.profile.role == "vendor" %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'vendor_dashboard' %}">Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'vendor_products' %}">My products</a></li>
+            <li class="nav-item"><a class="nav-link" href="{% url 'vendor_orders' %}">Orders</a></li>
+          {% elif user.profile.role == "customer" %}
+            <li class="nav-item"><a class="nav-link" href="{% url 'order_list' %}">My orders</a></li>
+          {% endif %}
+        {% endif %}
+      </ul>
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+        {% if user.is_authenticated %}
+          {% if user.profile.role == "customer" %}
+            <li class="nav-item">
+              <a class="btn btn-outline-primary btn-sm" href="{% url 'cart' %}">Cart</a>
+            </li>
+          {% endif %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">{{ user.username }}</a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="{% url 'password_change' %}">Change password</a></li>
+              {% if user.is_superuser %}<li><a class="dropdown-item" href="/admin/">Admin</a></li>{% endif %}
+              <li><hr class="dropdown-divider"></li>
+              <li>
+                <form method="post" action="{% url 'logout' %}" class="m-0">
+                  {% csrf_token %}
+                  <button class="dropdown-item" type="submit">Log out</button>
+                </form>
+              </li>
+            </ul>
+          </li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Log in</a></li>
+          <li class="nav-item"><a class="btn btn-primary btn-sm" href="{% url 'register' %}">Sign up</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+{% if messages %}
+  <div class="container mt-3" aria-live="polite">
+    {% for message in messages %}
+      <div class="alert alert-{% if message.tags == 'error' %}danger{% elif message.tags %}{{ message.tags }}{% else %}info{% endif %} alert-dismissible fade show" role="alert">
+        {{ message }}
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+<main class="flex-grow-1">
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="border-top mt-5 py-4 text-center small text-muted">
+  <div class="container">
+    <p class="mb-1"><strong>Barteran</strong> - Where vendors and buyers meet.</p>
+    <p class="mb-0">
+      Demo dataset: Brazilian E-Commerce Public Dataset by
+      <a href="https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce" rel="noopener">Olist on Kaggle</a>,
+      licensed CC BY-NC-SA 4.0. Prices are in BRL (source currency).
+    </p>
+  </div>
+</footer>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script>
+  function getCookie(name) {
+    var m = document.cookie.match(new RegExp('(^|;\\s*)' + name + '=([^;]*)'));
+    return m ? decodeURIComponent(m[2]) : '';
+  }
+  window.barteranFetch = function (url, options) {
+    options = options || {};
+    var opts = Object.assign({ credentials: 'same-origin' }, options);
+    opts.headers = Object.assign({ 'X-CSRFToken': getCookie('csrftoken') }, opts.headers || {});
+    if (opts.body && typeof opts.body !== 'string') {
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(opts.body);
+    }
+    return fetch(url, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) {
+          var msg = (data && data.error && data.error.message) || ('Request failed (' + r.status + ')');
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  };
+  window.showToast = function (message, variant) {
+    variant = variant || 'success';
+    var el = document.createElement('div');
+    el.className = 'toast align-items-center text-bg-' + variant + ' border-0';
+    el.setAttribute('role', 'alert');
+    var inner = document.createElement('div');
+    inner.className = 'd-flex';
+    var body = document.createElement('div');
+    body.className = 'toast-body';
+    body.textContent = message;
+    var close = document.createElement('button');
+    close.className = 'btn-close btn-close-white me-2 m-auto';
+    close.setAttribute('data-bs-dismiss', 'toast');
+    close.setAttribute('aria-label', 'Close');
+    inner.appendChild(body); inner.appendChild(close);
+    el.appendChild(inner);
+    document.getElementById('toast-container').appendChild(el);
+    new bootstrap.Toast(el).show();
+  };
+</script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

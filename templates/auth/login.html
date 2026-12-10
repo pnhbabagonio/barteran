@@ -1,0 +1,22 @@
+﻿{% extends "base.html" %}
+{% block title %}Log in - Barteran{% endblock %}
+{% block content %}
+<div class="container py-5" style="max-width: 420px;">
+  <h1 class="h3 mb-3">Welcome back</h1>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+    <div class="mb-3">
+      <label class="form-label" for="id_username">Username</label>
+      <input class="form-control" id="id_username" name="username" autocomplete="username" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="id_password">Password</label>
+      <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Log in</button>
+  </form>
+  <p class="text-center mt-3 small">New here? <a href="{% url 'register' %}">Create an account</a>.</p>
+  <p class="text-center small text-muted">Demo: <code>vendor1</code> / <code>customer1</code> - password <code>BarteranDemo!2026</code></p>
+</div>
+{% endblock %}

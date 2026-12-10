@@ -1,0 +1,59 @@
+﻿{% extends "base.html" %}
+{% load barteran_tags %}
+{% block title %}My products - Barteran{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">My products</h1>
+    <a class="btn btn-primary" href="{% url 'vendor_product_new' %}">+ New product</a>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle">
+      <thead><tr><th>Name</th><th>Category</th><th class="text-end">Price</th><th class="text-end">Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for p in products %}
+          <tr data-product-id="{{ p.id }}">
+            <td><a href="{% url 'product_detail' p.slug %}" class="text-decoration-none">{{ p.name }}</a></td>
+            <td>{{ p.category.name }}</td>
+            <td class="text-end">{{ p.price|money }}</td>
+            <td class="text-end">
+              {{ p.stock_quantity }}
+              {% if p.is_low_stock %}<span class="badge text-bg-warning ms-1">Low</span>{% endif %}
+            </td>
+            <td>{% if p.is_active %}<span class="badge text-bg-success">Active</span>{% else %}<span class="badge text-bg-secondary">Inactive</span>{% endif %}</td>
+            <td class="text-end">
+              <a href="{% url 'vendor_product_edit' p.pk %}" class="btn btn-sm btn-outline-primary">Edit</a>
+              <a href="{% url 'vendor_stock_adjust' p.pk %}" class="btn btn-sm btn-outline-secondary">Stock</a>
+              {% if p.is_active %}<button class="btn btn-sm btn-outline-danger delete-product" data-product-id="{{ p.id }}">Deactivate</button>{% endif %}
+            </td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No products yet. <a href="{% url 'vendor_product_new' %}">Add one</a>.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (function () {
+    document.querySelectorAll('.delete-product').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!confirm('Deactivate this product? It will no longer be visible to buyers.')) return;
+        btn.disabled = true;
+        barteranFetch('/api/vendor/products/' + btn.dataset.productId + '/delete/', { method: 'POST' })
+          .then(function () {
+            var row = btn.closest('tr');
+            if (row) row.remove();
+            showToast('Product deactivated.');
+          })
+          .catch(function (err) {
+            showToast(err.message, 'danger');
+            btn.disabled = false;
+          });
+      });
+    });
+  })();
+</script>
+{% endblock %}

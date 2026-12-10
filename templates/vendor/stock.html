@@ -1,0 +1,49 @@
+﻿{% extends "base.html" %}
+{% load barteran_tags %}
+{% block title %}Stock - {{ product.name }}{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <a href="{% url 'vendor_products' %}" class="small">&larr; Back to products</a>
+  <h1 class="h3 mt-2">{{ product.name }}</h1>
+  <p class="text-muted">Current stock: <strong>{{ product.stock_quantity }}</strong> - Low threshold: {{ product.low_stock_threshold }}</p>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <div class="card"><div class="card-body">
+        <h2 class="h6">Adjust stock</h2>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="mb-3">
+              <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
+            </div>
+          {% endfor %}
+          <button class="btn btn-primary" type="submit">Apply</button>
+        </form>
+      </div></div>
+    </div>
+    <div class="col-md-7">
+      <div class="card"><div class="card-body">
+        <h2 class="h6">History</h2>
+        <table class="table table-sm mb-0">
+          <thead><tr><th>When</th><th>Delta</th><th>Reason</th><th>Note</th></tr></thead>
+          <tbody>
+            {% for m in movements %}
+              <tr>
+                <td class="small">{{ m.created_at|date:"M j H:i" }}</td>
+                <td class="{% if m.quantity_delta > 0 %}text-success{% else %}text-danger{% endif %}">{{ m.quantity_delta }}</td>
+                <td class="small">{{ m.get_reason_display }}</td>
+                <td class="small text-muted">{{ m.note }}</td>
+              </tr>
+            {% empty %}
+              <tr><td colspan="4" class="text-muted text-center">No movements yet.</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

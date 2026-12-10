@@ -1,0 +1,24 @@
+﻿{% extends "base.html" %}
+{% load barteran_tags %}
+{% block title %}My orders - Barteran{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h1 class="h3 mb-3">My orders</h1>
+  {% for order in orders %}
+    <div class="border rounded-3 p-3 mb-3">
+      <div class="d-flex justify-content-between flex-wrap gap-2">
+        <div>
+          <p class="mb-1"><strong>{{ order.reference }}</strong> <span class="badge text-bg-secondary">{{ order.get_status_display }}</span></p>
+          <p class="small text-muted mb-0">Placed {{ order.created_at|date:"M j, Y" }} - {{ order.vendor_orders.count }} vendor{{ order.vendor_orders.count|pluralize }}</p>
+        </div>
+        <div class="text-end">
+          <p class="fw-bold mb-1">{{ order.total|money }}</p>
+          <a href="{% url 'order_detail' order.reference %}" class="small">View details &rarr;</a>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="text-muted">You have not placed any orders yet. <a href="{% url 'catalog' %}">Start shopping</a>.</p>
+  {% endfor %}
+</div>
+{% endblock %}

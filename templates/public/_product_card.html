@@ -1,0 +1,16 @@
+﻿{% load barteran_tags %}
+<a href="{% url 'product_detail' product.slug %}" class="text-decoration-none text-reset">
+  <div class="card h-100 product-card">
+    <div class="card-body">
+      <p class="small text-muted mb-1">{{ product.category.name }}</p>
+      <h3 class="h6 card-title text-truncate" title="{{ product.name }}">{{ product.name }}</h3>
+      <p class="fw-bold mb-1">{{ product.price|money }}</p>
+      {% if product.avg_rating %}
+        <p class="small mb-0 text-warning">{{ product.avg_rating|stars }} <span class="text-muted">({{ product.review_count }})</span></p>
+      {% else %}
+        <p class="small mb-0 text-muted">No reviews yet</p>
+      {% endif %}
+      <p class="small text-muted mt-2 mb-0">{{ product.vendor.company_name }}</p>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,10 @@
+﻿-- Barteran seed placeholder.
+--
+-- To generate the real seed file, run in the project root with the venv active:
+--
+--     cd backend
+--     python manage.py import_olist
+--     cd ..
+--     python scripts/dump_seed.py
+--
+-- dump_seed.py OVERWRITES this file with a real pg_dump of your local database.

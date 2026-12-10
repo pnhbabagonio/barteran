@@ -1,0 +1,69 @@
+﻿{% extends "base.html" %}
+{% load static barteran_tags %}
+{% block title %}Barteran - Where vendors and buyers meet{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container py-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <span class="badge text-bg-warning mb-3">Multi-vendor marketplace + inventory SaaS</span>
+        <h1 class="display-4 fw-bold">Where vendors and buyers meet.</h1>
+        <p class="lead mt-3">
+          Barteran helps independent vendors run their storefront and stock in one place,
+          while buyers shop every vendor from one cart. Named for the Filipino spirit
+          of barter: trusted exchange, fair deals, real community.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mt-4">
+          <a href="{% url 'catalog' %}" class="btn btn-primary btn-lg">Browse the catalog</a>
+          <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">Open a vendor shop</a>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+          Demo logins: <code>vendor1</code> / <code>customer1</code> - password <code>BarteranDemo!2026</code>
+        </p>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-panel p-4 rounded-4 bg-white shadow-sm">
+          <h2 class="h5 mb-3">What you can do today</h2>
+          <ul class="list-unstyled feature-list">
+            <li><span>&#10003;</span> Manage your product catalog and stock</li>
+            <li><span>&#10003;</span> Track sales with daily and monthly charts</li>
+            <li><span>&#10003;</span> Shop across vendors in one cart</li>
+            <li><span>&#10003;</span> ACID checkout that never oversells</li>
+            <li><span>&#10003;</span> Reviews from verified purchases only</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-end mb-3">
+    <h2 class="h3 mb-0">Featured products</h2>
+    <a href="{% url 'catalog' %}" class="link-primary small">See all &rarr;</a>
+  </div>
+  <div class="row g-3">
+    {% for product in featured %}
+      <div class="col-6 col-md-4 col-xl-2">{% include "public/_product_card.html" %}</div>
+    {% empty %}
+      <div class="col-12">
+        <p class="text-muted">No products yet. Run <code>python manage.py import_olist</code> to load demo data.</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="container pb-5">
+  <h2 class="h4 mb-3">Shop by category</h2>
+  <div class="row g-2">
+    {% for cat in categories %}
+      <div class="col-6 col-md-3">
+        <a class="category-pill p-3 d-block text-decoration-none rounded-3" href="{% url 'catalog' %}?category={{ cat.slug }}">
+          <span class="fw-semibold">{{ cat.name }}</span><br>
+          <small class="text-muted">{{ cat.n }} product{{ cat.n|pluralize }}</small>
+        </a>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
