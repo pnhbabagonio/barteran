@@ -84,23 +84,35 @@ Chart.js are committed locally to `static/vendor/` so the demo works offline.
 
 ## Screenshots
 
-Before submission, add screenshots to `docs/screenshots/` and reference them
-here. Suggested shots:
+### Landing page
+![Landing page](docs/screenshots/01-landing.png)
 
-1. Landing page (hero, tagline, featured products, category pills)
-2. Catalog with search, category and price filters applied
-3. Product detail page (price, stock, reviews, related products)
-4. Cart containing items from two different vendors
-5. Checkout confirmation page
-6. Vendor dashboard (daily line chart, monthly bar chart, status donut)
-7. Vendor order detail with status action buttons
-8. Customer order detail showing the split per-vendor tracking
-9. Django admin
+### Catalog with live filters
+![Catalog with filters](docs/screenshots/02-catalog.png)
 
-Example embed once images exist:
+### Product detail
+![Product detail](docs/screenshots/03-product-detail.png)
 
-    ![Landing page](docs/screenshots/landing.png)
-    ![Vendor dashboard](docs/screenshots/dashboard.png)
+### Multi-vendor cart
+![Multi-vendor cart](docs/screenshots/04-cart.png)
+
+### Checkout confirmation
+![Checkout confirmation](docs/screenshots/05-order-confirmation.png)
+
+### Vendor dashboard with CSV export buttons
+![Vendor dashboard](docs/screenshots/06-vendor-dashboard.png)
+
+### Vendor products
+![Vendor products](docs/screenshots/07-vendor-products.png)
+
+### Vendor order detail
+![Vendor order detail](docs/screenshots/08-vendor-order-detail.png)
+
+### Customer order tracking
+![Customer order tracking](docs/screenshots/09-customer-order-detail.png)
+
+### Django admin
+![Django admin](docs/screenshots/10-admin.png)
 
 ---
 
@@ -418,5 +430,6 @@ Source code: **MIT** (see [LICENSE](LICENSE)).
 
 Dataset and anything derived from it: **CC BY-NC-SA 4.0**, non-commercial
 use only.
+
 
 
