@@ -1,4 +1,4 @@
-﻿/* Vendor dashboard charts + top products list. */
+/* Vendor dashboard charts + top products list. */
 (function () {
   if (!document.getElementById('dailyChart')) return;
   if (typeof Chart === 'undefined') return;
@@ -35,13 +35,25 @@
     return params.toString();
   }
 
+  function fetchJson(url) {
+    return fetch(url, { credentials: 'same-origin' }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (data) {
+        if (!r.ok) {
+          var msg = (data && data.error && data.error.message) || ('Request failed (' + r.status + ')');
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
   function loadAll() {
     var params = dateInputs();
     return Promise.all([
-      fetch('/api/vendor/dashboard/daily/?' + params, { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
-      fetch('/api/vendor/dashboard/monthly/', { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
-      fetch('/api/vendor/dashboard/status/', { credentials: 'same-origin' }).then(function (r) { return r.json(); }),
-      fetch('/api/vendor/dashboard/top/', { credentials: 'same-origin' }).then(function (r) { return r.json(); })
+      fetchJson('/api/vendor/dashboard/daily/?' + params),
+      fetchJson('/api/vendor/dashboard/monthly/'),
+      fetchJson('/api/vendor/dashboard/status/'),
+      fetchJson('/api/vendor/dashboard/top/')
     ]).then(function (res) {
       var daily = res[0], monthly = res[1], status = res[2], top = res[3];
 

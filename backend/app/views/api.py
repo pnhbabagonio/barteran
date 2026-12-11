@@ -1,4 +1,4 @@
-﻿"""JSON API endpoints."""
+"""JSON API endpoints."""
 
 import json
 from datetime import date, timedelta
@@ -12,7 +12,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from app.decorators import require_role
 from app.models import (
-    Cart, CartItem, Category, Product, VendorOrder, VendorProfile,
+    Cart, CartItem, Category, Order, Product, VendorOrder, VendorProfile,
 )
 from app.services import export, reporting
 from app.services.checkout import CheckoutError, cancel_vendor_order
@@ -261,6 +261,14 @@ def vendor_order_status(request, pk):
     else:
         vendor_order.status = new_status
         vendor_order.save(update_fields=["status", "updated_at"])
+        if new_status == VendorOrder.Status.DELIVERED:
+            order = vendor_order.order
+            has_open = order.vendor_orders.exclude(
+                status__in=[VendorOrder.Status.DELIVERED, VendorOrder.Status.CANCELLED]
+            ).exists()
+            if not has_open:
+                order.status = Order.Status.COMPLETED
+                order.save(update_fields=["status", "updated_at"])
 
     return JsonResponse({"message": "Updated.", "status": vendor_order.status})
 

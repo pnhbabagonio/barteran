@@ -12,8 +12,8 @@ import time
 
 from django.conf import settings
 from django.core.cache import cache
-from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
-from django.shortcuts import redirect
+from django.http import HttpResponse, JsonResponse
+from django.shortcuts import redirect, render
 from django.urls import reverse
 
 from app.models import AuditLog
@@ -108,6 +108,9 @@ class RoleBasedAccessControlMiddleware:
         "/api/auth/",
         "/api/catalog/",
         "/catalog/",
+        "/static/",
+        "/media/",
+        "/favicon.ico",
     )
 
     ROLE_RULES = {
@@ -148,9 +151,7 @@ class RoleBasedAccessControlMiddleware:
                 return self._json_error(
                     "You do not have permission to access this resource.", 403
                 )
-            return HttpResponseForbidden(
-                "You do not have permission to access this page."
-            )
+            return render(request, "errors/403.html", status=403)
 
         return self.get_response(request)
 

@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static barteran_tags %}
 {% block title %}Your cart - Barteran{% endblock %}
 {% block content %}
@@ -24,7 +24,7 @@
               <td class="text-center" style="max-width: 120px;">
                 <input type="number" min="0" max="{{ item.product.stock_quantity }}" value="{{ item.quantity }}" class="form-control form-control-sm cart-qty" data-item-id="{{ item.id }}">
               </td>
-              <td class="text-end fw-semibold">{{ item.line_total|money }}</td>
+              <td class="text-end fw-semibold cart-line-total">{{ item.line_total|money }}</td>
               <td class="text-end"><button class="btn btn-sm btn-outline-danger cart-remove" data-item-id="{{ item.id }}">Remove</button></td>
             </tr>
           {% endfor %}

@@ -1,4 +1,4 @@
-﻿{% load static barteran_tags %}<!doctype html>
+{% load static barteran_tags %}<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -128,7 +128,7 @@
     body.className = 'toast-body';
     body.textContent = message;
     var close = document.createElement('button');
-    close.className = 'btn-close btn-close-white me-2 m-auto';
+    close.className = 'btn-close' + (variant === 'danger' ? ' btn-close-white' : '') + ' me-2 m-auto';
     close.setAttribute('data-bs-dismiss', 'toast');
     close.setAttribute('aria-label', 'Close');
     inner.appendChild(body); inner.appendChild(close);
@@ -150,6 +150,15 @@
       .then(function (data) { if (data && data.summary) window.updateCartCount(data.summary); })
       .catch(function () {});
   })();
+  document.querySelectorAll('form.needs-validation').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      if (!form.checkValidity()) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      form.classList.add('was-validated');
+    });
+  });
 </script>
 {% block extra_js %}{% endblock %}
 </body>

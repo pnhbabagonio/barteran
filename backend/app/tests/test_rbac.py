@@ -1,4 +1,4 @@
-﻿"""Role-based access control tests."""
+"""Role-based access control tests."""
 
 from django.test import TestCase
 from django.urls import reverse
@@ -28,6 +28,7 @@ class RBACTests(TestCase):
         self.client.force_login(self.customer)
         resp = self.client.get(reverse("vendor_dashboard"))
         self.assertEqual(resp.status_code, 403)
+        self.assertTemplateUsed(resp, "errors/403.html")
 
     def test_vendor_cannot_access_customer_cart(self):
         self.client.force_login(self.vendor_a_user)
@@ -53,3 +54,7 @@ class RBACTests(TestCase):
         resp = self.client.get("/api/cart/summary/")
         self.assertEqual(resp.status_code, 403)
         self.assertEqual(resp.json()["error"]["code"], 403)
+
+    def test_favicon_not_redirected_to_login(self):
+        resp = self.client.get("/favicon.ico")
+        self.assertNotEqual(resp.status_code, 302)

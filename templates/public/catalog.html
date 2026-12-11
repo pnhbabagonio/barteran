@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static barteran_tags %}
 {% block title %}Catalog - Barteran{% endblock %}
 {% block content %}
@@ -16,7 +16,7 @@
           {% for c in categories %}<option value="{{ c.slug }}">{{ c.name }}</option>{% endfor %}
         </select>
 
-        <label class="form-label small mt-3">Price range (BRL)</label>
+        <label class="form-label small mt-3">Price range ({{ CURRENCY_CODE }})</label>
         <div class="d-flex gap-2">
           <input name="min_price" type="number" min="0" step="0.01" class="form-control form-control-sm" placeholder="Min">
           <input name="max_price" type="number" min="0" step="0.01" class="form-control form-control-sm" placeholder="Max">

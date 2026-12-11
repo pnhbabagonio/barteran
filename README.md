@@ -230,7 +230,6 @@ Open `.env` and fill in:
 ### 8. Apply migrations
 
     cd backend
-    python manage.py makemigrations app
     python manage.py migrate
 
 ### 9. Load demo data (choose ONE option)

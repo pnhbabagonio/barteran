@@ -111,7 +111,7 @@ class Product(models.Model):
         ]
         constraints = [
             models.CheckConstraint(
-                check=Q(price__gte=Decimal("0.01")),
+                condition=Q(price__gte=Decimal("0.01")),
                 name="product_price_positive",
             ),
         ]

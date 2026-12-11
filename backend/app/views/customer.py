@@ -1,4 +1,6 @@
-﻿"""Customer HTML views: cart, checkout, orders, review submission."""
+"""Customer HTML views: cart, checkout, orders, review submission."""
+
+from decimal import Decimal
 
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, redirect, render
@@ -19,7 +21,7 @@ def _cart(user):
 def cart_view(request):
     cart = _cart(request.user)
     items = cart.items.select_related("product__vendor", "product__category")
-    total = sum((item.line_total for item in items), start=0)
+    total = sum((item.line_total for item in items), start=Decimal("0.00"))
     return render(request, "customer/cart.html", {
         "cart": cart,
         "items": items,
@@ -36,12 +38,22 @@ def checkout_view(request):
         messages.warning(request, "Your cart is empty.")
         return redirect("catalog")
 
+    total = sum((item.line_total for item in items), start=Decimal("0.00"))
     if request.method == "POST":
+        shipping_address = request.POST.get("shipping_address", "").strip()
+        if not shipping_address:
+            messages.error(request, "Please provide a shipping address.")
+            return render(
+                request,
+                "customer/checkout.html",
+                {"cart": cart, "items": items, "total": total},
+                status=400,
+            )
         try:
             order = checkout(
                 cart,
                 request.user,
-                request.POST.get("shipping_address", "").strip(),
+                shipping_address,
             )
         except CheckoutError as exc:
             messages.error(request, str(exc))
@@ -49,7 +61,6 @@ def checkout_view(request):
         messages.success(request, f"Order {order.reference} placed!")
         return redirect("order_detail", reference=order.reference)
 
-    total = sum((item.line_total for item in items), start=0)
     return render(request, "customer/checkout.html", {
         "cart": cart,
         "items": items,

@@ -1,9 +1,10 @@
-﻿"""View decorators that complement the RBAC middleware."""
+"""View decorators that complement the RBAC middleware."""
 
 from functools import wraps
 
 from django.contrib.auth.views import redirect_to_login
-from django.http import HttpResponseForbidden, JsonResponse
+from django.http import JsonResponse
+from django.shortcuts import render
 
 from app.middleware import get_user_role
 
@@ -38,9 +39,7 @@ def require_role_html(role: str):
             if actual is None:
                 return redirect_to_login(request.get_full_path())
             if actual not in (role, "superuser"):
-                return HttpResponseForbidden(
-                    "You do not have permission to access this page."
-                )
+                return render(request, "errors/403.html", status=403)
             return view(request, *args, **kwargs)
 
         return wrapper
