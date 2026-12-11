@@ -1,4 +1,4 @@
-﻿# Barteran
+# Barteran
 
 > **Where vendors and buyers meet.**
 
@@ -60,6 +60,7 @@ Full manual steps - including how to install PostgreSQL from scratch - are in th
 ### For the platform
 
 - Role-based access control (Customer / Vendor / Superuser)
+- API rate limiting (HTTP 429 throttling) and append-only `AuditLog` security middleware
 - ACID checkout with select_for_update() - never oversells
 - Full JSON API with a consistent error format
 - Landing page, brand identity and responsive mobile-first design

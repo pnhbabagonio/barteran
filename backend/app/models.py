@@ -1,4 +1,4 @@
-﻿"""Barteran data model.
+"""Barteran data model.
 
 Schema notes (3NF):
 - Every table has an explicit primary key.
@@ -369,3 +369,36 @@ class Review(models.Model):
 
     def __str__(self):
         return f"{self.product.name}: {self.rating}/5"
+
+
+class AuditLog(models.Model):
+    """Append-only security and administrative audit trail."""
+
+    actor = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="audit_logs",
+    )
+    actor_username = models.CharField(max_length=150, blank=True)
+    action = models.CharField(max_length=80, db_index=True)
+    method = models.CharField(max_length=10)
+    path = models.CharField(max_length=255, db_index=True)
+    ip_address = models.GenericIPAddressField(null=True, blank=True, db_index=True)
+    user_agent = models.CharField(max_length=255, blank=True)
+    status_code = models.PositiveSmallIntegerField(db_index=True)
+    details = models.TextField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True, db_index=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        indexes = [
+            models.Index(fields=["action", "-created_at"]),
+            models.Index(fields=["ip_address", "-created_at"]),
+            models.Index(fields=["actor", "-created_at"]),
+        ]
+
+    def __str__(self):
+        who = self.actor_username or "anonymous"
+        return f"[{self.created_at:%Y-%m-%d %H:%M}] {who} {self.action} ({self.status_code})"

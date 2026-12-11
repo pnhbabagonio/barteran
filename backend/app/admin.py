@@ -1,9 +1,9 @@
-﻿"""Django admin registrations."""
+"""Django admin registrations."""
 
 from django.contrib import admin
 
 from app.models import (
-    Cart, CartItem, Category, Order, OrderItem, Payment,
+    AuditLog, Cart, CartItem, Category, Order, OrderItem, Payment,
     Product, Review, StockMovement, UserProfile, VendorOrder, VendorProfile,
 )
 
@@ -26,6 +26,27 @@ class VendorAdmin(admin.ModelAdmin):
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ("name", "slug")
     search_fields = ("name",)
+
+
+@admin.register(AuditLog)
+class AuditLogAdmin(admin.ModelAdmin):
+    list_display = ("created_at", "action", "actor_username", "ip_address", "method", "path", "status_code")
+    list_filter = ("action", "status_code", "method", "created_at")
+    search_fields = ("actor_username", "ip_address", "path", "action", "details")
+    readonly_fields = (
+        "actor", "actor_username", "action", "method", "path",
+        "ip_address", "user_agent", "status_code", "details", "created_at",
+    )
+    ordering = ("-created_at",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 admin.site.register([Cart, CartItem, Order, VendorOrder, OrderItem, Payment, Review, StockMovement, UserProfile])
