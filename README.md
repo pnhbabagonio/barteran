@@ -10,6 +10,10 @@ analytics.
 
 Built as an ICT 07 (Web Design and Development) senior project.
 
+Created By:
+BABAGONIO PHILIP NEEL
+SABANDO, NELANN LLOYD
+
 ---
 
 ## Quick start
