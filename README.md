@@ -1,4 +1,4 @@
-# Barteran
+﻿# Barteran
 
 > **Where vendors and buyers meet.**
 
@@ -11,8 +11,8 @@ analytics.
 Built as an ICT 07 (Web Design and Development) senior project.
 
 Created By:
-BABAGONIO PHILIP NEEL
-SABANDO, NELANN LLOYD
+- BABAGONIO PHILIP NEEL
+- SABANDO, NELANN LLOYD
 
 ---
 
