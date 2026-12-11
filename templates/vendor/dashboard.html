@@ -1,4 +1,4 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load static %}
 {% block title %}Dashboard - Barteran{% endblock %}
 {% block content %}
@@ -9,7 +9,7 @@
       <p class="page-subtitle mb-0 small">Track sales performance and order activity.</p>
     </div>
     <div class="d-flex flex-wrap gap-2 align-items-center">
-      <form class="d-flex gap-2 align-items-center" id="range-form">
+      <form class="d-flex flex-wrap gap-2 align-items-center" id="range-form">
         <label class="small" for="start">From</label>
         <input type="date" id="start" class="form-control form-control-sm">
         <label class="small" for="end">To</label>
@@ -23,7 +23,7 @@
 
   <div class="row g-3 mb-3">
     <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Revenue</p><p class="summary-value mb-1" id="summary-revenue">&mdash;</p><p class="summary-note mb-0">Selected period</p></div></div>
-    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Orders</p><p class="summary-value mb-1" id="summary-orders">&mdash;</p><p class="summary-note mb-0">Across all statuses</p></div></div>
+    <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Orders</p><p class="summary-value mb-1" id="summary-orders">&mdash;</p><p class="summary-note mb-0">{{ open_order_count }} open</p></div></div>
     <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Active products</p><p class="summary-value mb-1">{{ active_product_count }}</p><p class="summary-note mb-0">In your storefront</p></div></div>
     <div class="col-6 col-lg-3"><div class="summary-card p-3"><p class="summary-label mb-2">Needs attention</p><p class="summary-value mb-1">{{ low_stock_count }}</p><p class="summary-note mb-0">Low-stock products</p></div></div>
   </div>
@@ -53,6 +53,24 @@
         <ul class="list-unstyled mb-0" id="top-products"></ul>
       </div></div>
     </div>
+    {% if low_stock_products %}
+    <div class="col-12">
+      <div class="card"><div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 mb-0">Low-stock alerts</h2>
+          <a href="{% url 'vendor_products' %}" class="small">Manage products &rarr;</a>
+        </div>
+        <ul class="list-unstyled mb-0">
+          {% for p in low_stock_products %}
+            <li class="d-flex justify-content-between align-items-center border-bottom py-2 small">
+              <a href="{% url 'vendor_stock_adjust' p.pk %}" class="text-decoration-none">{{ p.name }}</a>
+              <span class="badge text-bg-warning">{{ p.stock_quantity }} left (min {{ p.low_stock_threshold }})</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div></div>
+    </div>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

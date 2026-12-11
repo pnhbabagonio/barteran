@@ -1,4 +1,4 @@
-﻿# Entity-Relationship Diagram and 3NF Justification
+# Entity-Relationship Diagram and 3NF Justification
 
 ## 1. Diagram
 
@@ -19,6 +19,7 @@
     ORDERITEM ||--o| REVIEW : reviewed-by
     USER ||--o{ REVIEW : writes
     PRODUCT ||--o{ REVIEW : rated-in
+    USER ||--o{ AUDITLOG : triggers
 
 ## 2. Table descriptions
 
@@ -37,6 +38,7 @@
 | OrderItem | Purchased line | Snapshots unit_price and product_name |
 | Payment | Simulated payment | One-to-one with Order |
 | Review | Verified purchase review | One-to-one with OrderItem; rating 1-5 |
+| AuditLog | Append-only security & admin log | Actor, IP, method, path, status, timestamp |
 
 ## 3. Normal form justification
 
@@ -67,6 +69,7 @@ dependent on K, not on any other non-prime attribute.
 - **Review**: product_id and customer_id are functionally dependent on
   order_item_id (a review is of a specific purchased line).
 - **StockMovement**: every attribute is a fact about one delta event.
+- **AuditLog**: `actor_username` is snapshotted alongside the nullable `actor` FK so historical security records remain readable if a user account is deleted or an unauthenticated login attempt fails; every attribute depends directly on `AuditLog.id`.
 
 ### 4. Denormalisation decisions
 
@@ -97,3 +100,6 @@ no update logic can ever disagree with the truth.
 | VendorOrder.vendor, status, -created_at | Vendor order inbox |
 | StockMovement.product, -created_at | Stock history |
 | Review.product, -created_at | Reviews on product page |
+| AuditLog.action, -created_at | Filter security logs by action |
+| AuditLog.ip_address, -created_at | Investigate suspicious IP activity |
+| AuditLog.actor, -created_at | Audit trail per user |

@@ -1,17 +1,18 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% block title %}Sign up - Barteran{% endblock %}
 {% block content %}
 <div class="container py-5 auth-shell" style="max-width: 520px;">
   <div class="auth-card"><div class="card-body">
   <p class="eyebrow mb-2">Join Barteran</p><h1 class="page-title mb-2">Create your account</h1>
   <p class="page-subtitle mb-4">Start discovering great products or open your own shop.</p>
-  <form method="post" novalidate>
+  <form method="post" class="needs-validation" novalidate>
     {% csrf_token %}
     {% for field in form %}
       <div class="mb-3">
         <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
         {{ field }}
         {% if field.help_text %}<div class="form-text">{{ field.help_text }}</div>{% endif %}
+        <div class="invalid-feedback">Please provide a valid {{ field.label|lower }}.</div>
         {% for err in field.errors %}<div class="text-danger small">{{ err }}</div>{% endfor %}
       </div>
     {% endfor %}
@@ -19,4 +20,18 @@
   </form>
   </div></div>
 </div>
+{% endblock %}
+{% block extra_js %}
+<script>
+  (function () {
+    var roleSelect = document.getElementById('id_role');
+    var companyInput = document.getElementById('id_company_name');
+    if (!roleSelect || !companyInput) return;
+    function syncVendorRequirement() {
+      companyInput.required = roleSelect.value === 'vendor';
+    }
+    roleSelect.addEventListener('change', syncVendorRequirement);
+    syncVendorRequirement();
+  })();
+</script>
 {% endblock %}

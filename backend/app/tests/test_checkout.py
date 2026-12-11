@@ -1,8 +1,10 @@
-﻿"""Checkout success and rollback behaviour."""
+"""Checkout success and rollback behaviour."""
 
+import json
 from decimal import Decimal
 
 from django.test import TestCase
+from django.urls import reverse
 
 from app.models import (
     Cart, Order, Payment, StockMovement, VendorOrder,
@@ -79,3 +81,30 @@ class CheckoutRollbackTests(TestCase):
         self.p1.save(update_fields=["is_active"])
         with self.assertRaises(CheckoutError):
             checkout(cart, self.customer)
+
+    def test_checkout_view_rejects_empty_shipping_address(self):
+        make_cart(self.customer, (self.p1, 1))
+        self.client.force_login(self.customer)
+        resp = self.client.post(reverse("checkout"), {"shipping_address": "   "})
+        self.assertEqual(resp.status_code, 400)
+        self.assertEqual(Order.objects.count(), 0)
+
+    def test_delivering_all_vendor_orders_completes_parent_order(self):
+        cart = make_cart(self.customer, (self.p1, 1))
+        order = checkout(cart, self.customer, "123 Sample St")
+        vo = order.vendor_orders.get()
+        self.client.force_login(self.vendor.user)
+        for next_status in (
+            VendorOrder.Status.CONFIRMED,
+            VendorOrder.Status.PACKED,
+            VendorOrder.Status.SHIPPED,
+            VendorOrder.Status.DELIVERED,
+        ):
+            r = self.client.post(
+                f"/api/vendor/orders/{vo.pk}/status/",
+                data=json.dumps({"status": next_status}),
+                content_type="application/json",
+            )
+            self.assertEqual(r.status_code, 200)
+        order.refresh_from_db()
+        self.assertEqual(order.status, Order.Status.COMPLETED)

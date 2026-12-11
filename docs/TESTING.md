@@ -1,4 +1,4 @@
-﻿# Testing - Automated and Manual
+# Testing - Automated and Manual
 
 ## 1. Automated suite
 
@@ -17,6 +17,7 @@ Requires PostgreSQL (the concurrency test relies on row-level locking).
 | tests/test_csrf.py | POST without X-CSRFToken -> 403; with token -> 200 |
 | tests/test_api.py | Pagination, search, category filter, price filter, invalid page -> 400; cart add/update/remove, over-stock rejection |
 | tests/test_importer.py | Importer creates expected records, is idempotent, errors clearly when CSVs are missing |
+| tests/test_security_middleware.py | API & auth rate limiting (429 + headers), anti-spoofing IP check, AuditLog persistence, CRLF sanitization, read-only admin |
 
 ### Expected result
 
@@ -119,14 +120,20 @@ Requires PostgreSQL (the concurrency test relies on row-level locking).
 | # | Steps | Expected |
 |---|---|---|
 | M-50 | Turn off Wi-Fi, reload | CSS / JS / charts still work |
-
-| M-51 | Log in as vendor1, open /vendor/ | Three summary cards show Active products, Low stock, Open orders; low-stock count matches the number of "Low" badges on /vendor/products/ |
+| M-51 | Log in as vendor1, open /vendor/ | Summary cards show Active products, Low stock, Open orders; low-stock count matches the number of "Low" badges on /vendor/products/ |
 ### Extra credit - CSV export
 
 | # | Steps | Expected |
 |---|---|---|
-| M-51 | On `/vendor/` click **Export orders (CSV)** | Browser downloads `barteran-orders-<slug>-<timestamp>.csv`. Open in Excel: header row shows `order_reference, placed_at, ...`, one row per order line, prices in BRL |
-| M-52 | Click **Export products (CSV)** | Browser downloads `barteran-products-<slug>-<timestamp>.csv`. Contains every product owned by the logged-in vendor |
-| M-53 | While logged out, `curl http://127.0.0.1:8000/api/vendor/export/orders.csv` | 401 JSON error |
-| M-54 | Logged in as `customer1`, browse to `/api/vendor/export/orders.csv` | 403 |
-| M-55 | Logged in as superuser, browse to `/api/admin/export/orders.csv` | CSV downloads. Contains rows from every vendor (multiple distinct vendor names in the `vendor` column) |
+| M-52 | On `/vendor/` click **Export orders (CSV)** | Browser downloads `barteran-orders-<slug>-<timestamp>.csv`. Open in Excel: header row shows `order_reference, placed_at, ...`, one row per order line, prices in BRL |
+| M-53 | Click **Export products (CSV)** | Browser downloads `barteran-products-<slug>-<timestamp>.csv`. Contains every product owned by the logged-in vendor |
+| M-54 | While logged out, `curl http://127.0.0.1:8000/api/vendor/export/orders.csv` | 401 JSON error |
+| M-55 | Logged in as `customer1`, browse to `/api/vendor/export/orders.csv` | 403 |
+| M-56 | Logged in as superuser, browse to `/api/admin/export/orders.csv` | CSV downloads. Contains rows from every vendor (multiple distinct vendor names in the `vendor` column) |
+
+### Extra credit - Rate limiting & security audit log
+
+| # | Steps | Expected |
+|---|---|---|
+| M-57 | Exceed `RATE_LIMIT_API_READ` on `/api/catalog/filter/` | HTTP 429 JSON error with `Retry-After` and `X-RateLimit-*` headers; `security.rate_limited` row created in `AuditLog` |
+| M-58 | Log in with wrong password, or access `/vendor/` as `customer1` | `auth.login_failed` / `security.rbac_denied` logged with IP and timestamp; visible read-only under Django Admin -> `Audit logs` |

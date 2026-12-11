@@ -1,15 +1,16 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% load barteran_tags %}
 {% block title %}Checkout - Barteran{% endblock %}
 {% block content %}
 <div class="container py-5" style="max-width: 720px;">
   <div class="surface p-4 p-md-5">
   <div class="page-header"><p class="eyebrow mb-1">Almost there</p><h1 class="page-title mb-0">Checkout</h1></div>
-  <form method="post">
+  <form method="post" class="needs-validation" novalidate>
     {% csrf_token %}
     <div class="mb-3">
       <label for="shipping_address" class="form-label">Shipping address</label>
       <textarea id="shipping_address" name="shipping_address" class="form-control" rows="3" required></textarea>
+      <div class="invalid-feedback">Please enter a shipping address.</div>
     </div>
     <div class="border rounded-3 p-3 mb-3" style="background:#f8fbfa;">
       <h2 class="h6">Order summary</h2>

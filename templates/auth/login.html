@@ -1,20 +1,22 @@
-﻿{% extends "base.html" %}
+{% extends "base.html" %}
 {% block title %}Log in - Barteran{% endblock %}
 {% block content %}
 <div class="container py-5 auth-shell">
   <div class="auth-card"><div class="card-body">
   <p class="eyebrow mb-2">Barteran</p><h1 class="page-title mb-2">Welcome back</h1>
   <p class="page-subtitle mb-4">Sign in to continue where you left off.</p>
-  <form method="post" novalidate>
+  <form method="post" class="needs-validation" novalidate>
     {% csrf_token %}
     {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
     <div class="mb-3">
       <label class="form-label" for="id_username">Username</label>
       <input class="form-control" id="id_username" name="username" autocomplete="username" required>
+      <div class="invalid-feedback">Please enter your username.</div>
     </div>
     <div class="mb-3">
       <label class="form-label" for="id_password">Password</label>
       <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required>
+      <div class="invalid-feedback">Please enter your password.</div>
     </div>
     <button type="submit" class="btn btn-primary w-100">Log in</button>
   </form>

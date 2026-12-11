@@ -1,4 +1,4 @@
-﻿# Barteran JSON API
+# Barteran JSON API
 
 Base path: /api/
 Auth: session cookie + X-CSRFToken header on every unsafe method.
@@ -132,6 +132,7 @@ Success 200: {"data": [{"status": "pending", "label": "Pending", "count": 3}, ..
 | 401 | Not authenticated (JSON API) |
 | 403 | Wrong role or CSRF failure |
 | 404 | Resource not found or not owned by caller |
+| 429 | Rate limit exceeded (`Retry-After` and `X-RateLimit-*` headers included) |
 | 500 | Unexpected server error |
 
 ## Security summary
@@ -141,6 +142,13 @@ Success 200: {"data": [{"status": "pending", "label": "Pending", "count": 3}, ..
 - RBAC: middleware runs before the view; decorators are a second layer.
 - Ownership: vendor/customer resources are scoped by request.user; cross-tenant
   access returns 404 rather than 403 to avoid leaking resource existence.
+- Rate limiting: `ApiRateLimitMiddleware` throttles API reads (default 120/min),
+  API writes (default 30/min), and auth POSTs (default 15/min) per user/IP,
+  emitting `X-RateLimit-Limit`, `X-RateLimit-Remaining`, `X-RateLimit-Reset`,
+  and `Retry-After` on 429 responses.
+- Security audit log: `SecurityAuditMiddleware` and auth signals record
+  admin/vendor actions, exports, login failures, 403 denials, and 429 throttling
+  events into `AuditLog` (viewable read-only in Django Admin).
 
 ## CSV export (extra credit)
 

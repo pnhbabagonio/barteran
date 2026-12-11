@@ -1,4 +1,4 @@
-﻿# Defense Preparation
+# Defense Preparation
 
 ## 1. 10-minute demo script
 
@@ -101,6 +101,15 @@ Client-side, we write with textContent, never innerHTML.
 Two layers: RoleBasedAccessControlMiddleware runs before the view, and
 @require_role / @require_role_html decorators provide defense in depth. The
 middleware also handles anonymous -> redirect and JSON errors for /api/.
+
+**Q14b How do rate limiting and audit logging work?**
+ApiRateLimitMiddleware enforces fixed-window limits via Django's cache
+backend (per authenticated user ID on APIs, and per validated REMOTE_ADDR on
+anonymous/auth endpoints—ignoring spoofable X-Forwarded-For unless
+TRUST_PROXY_HEADERS=True). SecurityAuditMiddleware and Django auth signals
+persist sensitive admin/vendor actions, exports, 403/429 events, and login
+failures into an append-only AuditLog table (read-only in Django Admin) with
+control-character sanitization against CRLF log injection.
 
 **Q15 Why return 404 instead of 403 for cross-vendor access?**
 403 leaks existence. 404 for "not yours" is standard practice. get_object_or_404

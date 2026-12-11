@@ -1,4 +1,4 @@
-﻿"""
+"""
 Django settings for Barteran.
 
 All secrets and environment-specific values come from .env (python-dotenv).
@@ -39,6 +39,8 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "app.middleware.SecurityAuditMiddleware",
+    "app.middleware.ApiRateLimitMiddleware",
     "app.middleware.RoleBasedAccessControlMiddleware",
 ]
 
@@ -103,6 +105,28 @@ MEDIA_ROOT = BASE_DIR / "media"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CURRENCY_CODE = os.getenv("CURRENCY_CODE", "BRL")
+
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "LOCATION": "barteran-default",
+    }
+}
+
+
+def _env_int(name: str, default: int) -> int:
+    try:
+        return max(1, int(os.getenv(name, str(default))))
+    except ValueError:
+        return default
+
+
+RATE_LIMIT_ENABLED = os.getenv("RATE_LIMIT_ENABLED", "True").lower() == "true"
+RATE_LIMIT_WINDOW_SECONDS = _env_int("RATE_LIMIT_WINDOW_SECONDS", 60)
+RATE_LIMIT_API_READ = _env_int("RATE_LIMIT_API_READ", 120)
+RATE_LIMIT_API_WRITE = _env_int("RATE_LIMIT_API_WRITE", 30)
+RATE_LIMIT_AUTH_WRITE = _env_int("RATE_LIMIT_AUTH_WRITE", 15)
+TRUST_PROXY_HEADERS = os.getenv("TRUST_PROXY_HEADERS", "False").lower() == "true"
 
 SESSION_COOKIE_HTTPONLY = True
 CSRF_COOKIE_HTTPONLY = False

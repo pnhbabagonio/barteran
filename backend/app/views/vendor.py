@@ -1,4 +1,4 @@
-﻿"""Vendor HTML views: dashboard, products, stock, orders."""
+"""Vendor HTML views: dashboard, products, stock, orders."""
 
 from django.contrib import messages
 from django.db.models import F
@@ -9,6 +9,7 @@ from django.views.decorators.http import require_http_methods
 from app.decorators import require_role_html
 from app.forms import ProductForm, StockAdjustForm
 from app.models import Category, Product, StockMovement, VendorOrder, VendorProfile
+from app.services import reporting
 from app.services.stock import adjust_stock
 
 
@@ -41,6 +42,7 @@ def dashboard(request):
             vendor=vendor,
             status__in=[VendorOrder.Status.PENDING, VendorOrder.Status.CONFIRMED, VendorOrder.Status.PACKED],
         ).count(),
+        "low_stock_products": reporting.low_stock_products(vendor, limit=5),
     })
 
 
